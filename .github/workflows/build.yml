@@ -58,6 +58,12 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Опубликовать релиз
+            - name: Сохранить APK как Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaterialLauncher-APK
+          path: ${{ env.ROOT }}/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
