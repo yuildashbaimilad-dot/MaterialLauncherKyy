@@ -57,13 +57,15 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease --no-daemon
 
-      - name: Опубликовать релиз
-            - name: Сохранить APK как Artifact
+
+      - name: Сохранить APK как Artifact
         uses: actions/upload-artifact@v4
         with:
           name: MaterialLauncher-APK
           path: ${{ env.ROOT }}/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      - name: Опубликовать релиз
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -73,3 +75,4 @@ jobs:
           gh release create "$TAG" out/MaterialLauncher-release.apk \
             --title "Material Launcher, сборка $TAG" \
             --notes "Установите MaterialLauncher-release.apk. Список изменений: CHANGELOG.md"
+            
