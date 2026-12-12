@@ -16,7 +16,7 @@ jobs:
       # Проект ищется сам: в корне, в подпапке или внутри zip
       - name: Найти проект
         run: |
-          SET=$(find . -maxdepth 3 -name settings.gradle.kts -not -path "./_src/*" | head -1)
+          SET=$(find . -maxdepth 8 -name settings.gradle.kts -not -path "./_src/*" | head -1)
           if [ -z "$SET" ]; then
             ZIP=$(ls -1 *.zip 2>/dev/null | head -1)
             if [ -n "$ZIP" ]; then
